@@ -1,0 +1,10 @@
+# Never commit private keys, certificates with keys, or AWS credentials
+*.key
+*.pem
+*.ppk
+*.p12
+*.pfx
+.env
+.env.*
+credentials
+aws-credentials*
