@@ -1,0 +1,127 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Week 1 - network foundation for ALB TLS project
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: alb-tls
+  Owner:
+    Type: String
+    Description: MSSV hoac ten thanh vien
+
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.0.0.0/16
+      EnableDnsSupport: true     # bat buoc cho Route 53 private zone
+      EnableDnsHostnames: true   # bat buoc cho Route 53 private zone
+      Tags:
+        - {Key: Name, Value: !Sub '${ProjectName}-vpc'}
+        - {Key: Project, Value: !Ref ProjectName}
+        - {Key: Owner, Value: !Ref Owner}
+
+  Igw:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - {Key: Name, Value: !Sub '${ProjectName}-igw'}
+        - {Key: Project, Value: !Ref ProjectName}
+        - {Key: Owner, Value: !Ref Owner}
+
+  IgwAttach:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref Vpc
+      InternetGatewayId: !Ref Igw
+
+  SubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.0.1.0/24
+      AvailabilityZone: !Select [0, !GetAZs '']
+      MapPublicIpOnLaunch: true
+      Tags:
+        - {Key: Name, Value: !Sub '${ProjectName}-public-a'}
+        - {Key: Project, Value: !Ref ProjectName}
+        - {Key: Owner, Value: !Ref Owner}
+
+  SubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.0.2.0/24
+      AvailabilityZone: !Select [1, !GetAZs '']
+      MapPublicIpOnLaunch: true
+      Tags:
+        - {Key: Name, Value: !Sub '${ProjectName}-public-b'}
+        - {Key: Project, Value: !Ref ProjectName}
+        - {Key: Owner, Value: !Ref Owner}
+
+  PublicRt:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+      Tags:
+        - {Key: Name, Value: !Sub '${ProjectName}-public-rt'}
+        - {Key: Project, Value: !Ref ProjectName}
+        - {Key: Owner, Value: !Ref Owner}
+
+  DefaultRoute:
+    Type: AWS::EC2::Route
+    DependsOn: IgwAttach
+    Properties:
+      RouteTableId: !Ref PublicRt
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref Igw
+
+  AssocA:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: {SubnetId: !Ref SubnetA, RouteTableId: !Ref PublicRt}
+
+  AssocB:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: {SubnetId: !Ref SubnetB, RouteTableId: !Ref PublicRt}
+
+  AlbSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: ALB - allow HTTP and HTTPS
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - {IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0}
+        - {IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0}
+      Tags:
+        - {Key: Name, Value: !Sub '${ProjectName}-alb-sg'}
+        - {Key: Project, Value: !Ref ProjectName}
+        - {Key: Owner, Value: !Ref Owner}
+
+  WebSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Web - HTTP from ALB only
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - {IpProtocol: tcp, FromPort: 80, ToPort: 80, SourceSecurityGroupId: !Ref AlbSg}
+      Tags:
+        - {Key: Name, Value: !Sub '${ProjectName}-web-sg'}
+        - {Key: Project, Value: !Ref ProjectName}
+        - {Key: Owner, Value: !Ref Owner}
+
+  PrivateZone:
+    Type: AWS::Route53::HostedZone
+    Properties:
+      Name: lab.internal
+      VPCs:
+        - {VPCId: !Ref Vpc, VPCRegion: !Ref 'AWS::Region'}
+      HostedZoneTags:
+        - {Key: Project, Value: !Ref ProjectName}
+        - {Key: Owner, Value: !Ref Owner}
+
+Outputs:
+  VpcId: {Value: !Ref Vpc}
+  Subnets: {Value: !Sub '${SubnetA},${SubnetB}'}
+  AlbSgId: {Value: !Ref AlbSg}
+  WebSgId: {Value: !Ref WebSg}
+  ZoneId: {Value: !Ref PrivateZone}
