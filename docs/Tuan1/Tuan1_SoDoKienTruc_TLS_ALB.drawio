@@ -1,0 +1,206 @@
+<mxfile host="app.diagrams.net" scale="1" border="0">
+  <diagram name="Trang-1" id="Mpah_JxTQM2aIEbPMtsF">
+    <mxGraphModel dx="2946" dy="2717" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;\nflowchart TB\n    User[\&quot;Internet User / Client\&quot;]\n\n    subgraph AWS[\&quot;AWS Cloud - us-east-1\&quot;]\n        subgraph VPC[\&quot;VPC: alb-tls-vpc | 10.0.0.0/16\&quot;]\n            IGW[\&quot;Internet Gateway\&quot;]\n\n            RT[\&quot;Public Route Table&lt;br/&gt;0.0.0.0/0 → IGW\&quot;]\n\n            subgraph AZ1[\&quot;Availability Zone A\&quot;]\n                subgraph SUBNET1[\&quot;Public Subnet A&lt;br/&gt;10.0.1.0/24\&quot;]\n                    ALB1[\&quot;Application Load Balancer&lt;br/&gt;(Planned - Week 2)\&quot;]\n                end\n            end\n\n            subgraph AZ2[\&quot;Availability Zone B\&quot;]\n                subgraph SUBNET2[\&quot;Public Subnet B&lt;br/&gt;10.0.2.0/24\&quot;]\n                    ALB2[\&quot;ALB Node&lt;br/&gt;(Planned - Week 2)\&quot;]\n                end\n            end\n\n            ALBSG[\&quot;ALB Security Group&lt;br/&gt;HTTP 80, HTTPS 443&lt;br/&gt;Source: 0.0.0.0/0\&quot;]\n\n            WEBSG[\&quot;Web Security Group&lt;br/&gt;HTTP 80&lt;br/&gt;Source: ALB Security Group\&quot;]\n\n            EC2[\&quot;EC2 Web Server&lt;br/&gt;(Planned - Week 2)\&quot;]\n\n            TG[\&quot;Target Group&lt;br/&gt;(Planned - Week 2)\&quot;]\n\n            ACM[\&quot;ACM&lt;br/&gt;Imported self-signed certificate&lt;br/&gt;(Planned - Week 2)\&quot;]\n\n            R53[\&quot;Route 53 Private Hosted Zone&lt;br/&gt;lab.internal\&quot;]\n        end\n    end\n\n    User --&gt; IGW\n    IGW --&gt; ALB1\n    ALB1 -.-&gt; ALB2\n    ALBSG -.-&gt; ALB1\n    WEBSG -.-&gt; EC2\n    ALB1 -. HTTPS certificate .-&gt; ACM\n    ALB1 -.-&gt; TG\n    TG -.-&gt; EC2\n    RT --&gt; IGW\n    R53 -. Private DNS association .-&gt; VPC\n\n    classDef deployed fill:#d9ead3,stroke:#38761d,color:#000\n    classDef planned fill:#fff2cc,stroke:#bf9000,color:#000,stroke-dasharray:5 5\n    classDef network fill:#cfe2f3,stroke:#0b5394,color:#000\n\n    class IGW,RT,ALBSG,WEBSG,R53 network\n    class ALB1,ALB2,EC2,TG,ACM planned\n&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="lE2jzruTglLxfKaKPnqR-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="AWS Cloud - us-east-1" mermaidId="n:AWS" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FDF4FF;strokeColor=#E879F9;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="AWS Cloud - us-east-1" id="lE2jzruTglLxfKaKPnqR-2">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-1" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FDF4FF;strokeColor=#E879F9;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="1365" width="1030" x="350" y="-490" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="VPC: alb-tls-vpc | 10.0.0.0/16" mermaidId="n:VPC" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F0FDFA;strokeColor=#2DD4BF;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="VPC: alb-tls-vpc | 10.0.0.0/16" id="lE2jzruTglLxfKaKPnqR-3">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-2" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F0FDFA;strokeColor=#2DD4BF;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="1283" width="982" x="24" y="63" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Availability Zone B" mermaidId="n:AZ2" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F0FDF4;strokeColor=#4ADE80;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Availability Zone B" id="lE2jzruTglLxfKaKPnqR-4">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-3" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F0FDF4;strokeColor=#4ADE80;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="262" width="248" x="24" y="788" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Public Subnet B&#xa;10.0.2.0/24" mermaidId="n:SUBNET2" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F5F3FF;strokeColor=#A78BFA;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Public Subnet B&#xa;10.0.2.0/24" id="lE2jzruTglLxfKaKPnqR-5">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-4" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F5F3FF;strokeColor=#A78BFA;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="180" width="200" x="24" y="58" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="ALB Node&#xa;(Planned - Week 2)" mermaidId="n:ALB2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#fff2cc;strokeColor=#bf9000;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="ALB Node&#xa;(Planned - Week 2)" id="lE2jzruTglLxfKaKPnqR-6">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-5" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#fff2cc;strokeColor=#bf9000;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="24" y="69" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Availability Zone A" mermaidId="n:AZ1" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FFF7ED;strokeColor=#FB923C;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Availability Zone A" id="lE2jzruTglLxfKaKPnqR-7">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-3" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FFF7ED;strokeColor=#FB923C;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="315" width="248" x="274" y="415" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Public Subnet A&#xa;10.0.1.0/24" mermaidId="n:SUBNET1" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#ECFEFF;strokeColor=#22D3EE;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Public Subnet A&#xa;10.0.1.0/24" id="lE2jzruTglLxfKaKPnqR-8">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-7" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#ECFEFF;strokeColor=#22D3EE;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="248.45" width="200" x="24" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Application Load Balancer&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;HTTP 80 → Redirect to HTTPS 443&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;HTTPS 443 → Forward to Target Group&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Planned – Week 2&lt;/font&gt;&lt;/div&gt;" mermaidId="n:ALB1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#fff2cc;strokeColor=#bf9000;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="Application Load Balancer&#xa;(Planned - Week 2)" id="lE2jzruTglLxfKaKPnqR-9">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-8" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#fff2cc;strokeColor=#bf9000;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="150" width="152" x="24" y="68.78" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Internet Gateway" mermaidId="n:IGW" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#cfe2f3;strokeColor=#0b5394;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Internet Gateway" id="lE2jzruTglLxfKaKPnqR-10">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-3" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#cfe2f3;strokeColor=#0b5394;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="423" y="222" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Public Route Table&#xa;0.0.0.0/0 → IGW" mermaidId="n:RT" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#cfe2f3;strokeColor=#0b5394;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Public Route Table&#xa;0.0.0.0/0 → IGW" id="lE2jzruTglLxfKaKPnqR-11">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-3" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#cfe2f3;strokeColor=#0b5394;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="379" y="48" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="ALB Security Group&#xa;HTTP 80, HTTPS 443&#xa;Source: 0.0.0.0/0" mermaidId="n:ALBSG" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#cfe2f3;strokeColor=#0b5394;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="ALB Security Group&#xa;HTTP 80, HTTPS 443&#xa;Source: 0.0.0.0/0" id="lE2jzruTglLxfKaKPnqR-12">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-3" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#cfe2f3;strokeColor=#0b5394;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="150" width="152" x="221" y="195" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Web Security Group&#xa;HTTP 80&#xa;Source: ALB Security Group" mermaidId="n:WEBSG" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#cfe2f3;strokeColor=#0b5394;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Web Security Group&#xa;HTTP 80&#xa;Source: ALB Security Group" id="lE2jzruTglLxfKaKPnqR-13">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-3" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#cfe2f3;strokeColor=#0b5394;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="129" width="152" x="524" y="920" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="EC2 Web Server&#xa;(Planned - Week 2)" mermaidId="n:EC2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#fff2cc;strokeColor=#bf9000;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="EC2 Web Server&#xa;(Planned - Week 2)" id="lE2jzruTglLxfKaKPnqR-14">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-3" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#fff2cc;strokeColor=#bf9000;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="355" y="1109" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Target Group&#xa;(Planned - Week 2)" mermaidId="n:TG" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#fff2cc;strokeColor=#bf9000;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="Target Group&#xa;(Planned - Week 2)" id="lE2jzruTglLxfKaKPnqR-15">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-3" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#fff2cc;strokeColor=#bf9000;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="322" y="870" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="ACM&#xa;Imported self-signed certificate&#xa;(Planned - Week 2)" mermaidId="n:ACM" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#fff2cc;strokeColor=#bf9000;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="ACM&#xa;Imported self-signed certificate&#xa;(Planned - Week 2)" id="lE2jzruTglLxfKaKPnqR-16">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-3" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#fff2cc;strokeColor=#bf9000;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="150" width="152" x="711" y="1109" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Route 53 Private Hosted Zone&#xa;lab.internal" mermaidId="n:R53" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#cfe2f3;strokeColor=#0b5394;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Route 53 Private Hosted Zone&#xa;lab.internal" id="lE2jzruTglLxfKaKPnqR-17">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-3" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#cfe2f3;strokeColor=#0b5394;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="799" y="48" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:IGW-&gt;ALB1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.64;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="lE2jzruTglLxfKaKPnqR-18">
+          <mxCell edge="1" parent="lE2jzruTglLxfKaKPnqR-3" source="lE2jzruTglLxfKaKPnqR-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.64;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="lE2jzruTglLxfKaKPnqR-9">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="499" y="375" />
+                <mxPoint x="420" y="375" />
+                <mxPoint x="420" y="405" />
+                <mxPoint x="420" y="463" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:ALB1-&gt;ALB2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.29;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="lE2jzruTglLxfKaKPnqR-19">
+          <mxCell edge="1" parent="lE2jzruTglLxfKaKPnqR-3" source="lE2jzruTglLxfKaKPnqR-9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.29;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="lE2jzruTglLxfKaKPnqR-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="365" y="684" />
+                <mxPoint x="365" y="718" />
+                <mxPoint x="365" y="748" />
+                <mxPoint x="148" y="748" />
+                <mxPoint x="148" y="778" />
+                <mxPoint x="148" y="836" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:ALBSG-&gt;ALB1#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="lE2jzruTglLxfKaKPnqR-20">
+          <mxCell edge="1" parent="lE2jzruTglLxfKaKPnqR-3" source="lE2jzruTglLxfKaKPnqR-12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="lE2jzruTglLxfKaKPnqR-9">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="297" y="375" />
+                <mxPoint x="376" y="375" />
+                <mxPoint x="376" y="405" />
+                <mxPoint x="376" y="463" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:WEBSG-&gt;EC2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.64;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="lE2jzruTglLxfKaKPnqR-21">
+          <mxCell edge="1" parent="lE2jzruTglLxfKaKPnqR-3" source="lE2jzruTglLxfKaKPnqR-13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.64;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="lE2jzruTglLxfKaKPnqR-14">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="600" y="1079" />
+                <mxPoint x="453" y="1079" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="HTTPS certificate" mermaidId="e:ALB1-&gt;ACM#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.71;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="HTTPS certificate" id="lE2jzruTglLxfKaKPnqR-22">
+          <mxCell edge="1" parent="lE2jzruTglLxfKaKPnqR-3" source="lE2jzruTglLxfKaKPnqR-9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.71;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="lE2jzruTglLxfKaKPnqR-16">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="431" y="684" />
+                <mxPoint x="431" y="718" />
+                <mxPoint x="431" y="748" />
+                <mxPoint x="787" y="748" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:ALB1-&gt;TG#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="lE2jzruTglLxfKaKPnqR-23">
+          <mxCell edge="1" parent="lE2jzruTglLxfKaKPnqR-3" source="lE2jzruTglLxfKaKPnqR-9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="lE2jzruTglLxfKaKPnqR-15">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:TG-&gt;EC2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="lE2jzruTglLxfKaKPnqR-24">
+          <mxCell edge="1" parent="lE2jzruTglLxfKaKPnqR-3" source="lE2jzruTglLxfKaKPnqR-15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="lE2jzruTglLxfKaKPnqR-14">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="398" y="1079" />
+                <mxPoint x="409" y="1079" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:RT-&gt;IGW#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.36;entryY=0.01;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="lE2jzruTglLxfKaKPnqR-25">
+          <mxCell edge="1" parent="lE2jzruTglLxfKaKPnqR-3" source="lE2jzruTglLxfKaKPnqR-11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.36;entryY=0.01;strokeWidth=2;targetPerimeterSpacing=4;" target="lE2jzruTglLxfKaKPnqR-10">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="455" y="165" />
+                <mxPoint x="477" y="165" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Private DNS association" mermaidId="e:R53-&gt;VPC#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.26;exitY=0;entryX=0.85;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Private DNS association" id="lE2jzruTglLxfKaKPnqR-28">
+          <mxCell edge="1" parent="lE2jzruTglLxfKaKPnqR-3" source="lE2jzruTglLxfKaKPnqR-17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.26;exitY=0;entryX=0.85;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="lE2jzruTglLxfKaKPnqR-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Internet User / Client" mermaidId="n:User" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Internet User / Client" id="lE2jzruTglLxfKaKPnqR-26">
+          <mxCell parent="lE2jzruTglLxfKaKPnqR-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="841" y="-610" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:User-&gt;IGW#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.64;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="lE2jzruTglLxfKaKPnqR-27">
+          <mxCell edge="1" parent="lE2jzruTglLxfKaKPnqR-1" source="lE2jzruTglLxfKaKPnqR-26" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.64;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="lE2jzruTglLxfKaKPnqR-10">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="917" y="-503" />
+                <mxPoint x="917" y="-445" />
+                <mxPoint x="917" y="-271" />
+                <mxPoint x="895" y="-271" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
