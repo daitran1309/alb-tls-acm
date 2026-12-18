@@ -250,9 +250,8 @@ Tại thời điểm cập nhật báo cáo, cả hai thành viên **chưa dọn
 ## 10. Tài liệu tham khảo
 
 1. Huỳnh Xuân Phụng – *AWS Hands-on Project: Student Guide & Evaluation Rubric*, Mục 3 và Phụ lục A, B.
-2. [Báo cáo Tuần 1 và kế hoạch triển khai](../Tuan1/week1-report.md).
-3. [Template mạng](../../infra/network.yaml), [template compute](../../infra/compute.yaml) và [script tạo chứng chỉ](../../scripts/make-cert.sh).
-4. AWS Documentation – [Importing certificates into AWS Certificate Manager](https://docs.aws.amazon.com/acm/latest/userguide/import-certificate.html) và [Create an HTTPS listener](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html).
+2. [Template mạng](../../infra/network.yaml), [template compute](../../infra/compute.yaml) và [script tạo chứng chỉ](../../scripts/make-cert.sh).
+3. AWS Documentation – [Importing certificates into AWS Certificate Manager](https://docs.aws.amazon.com/acm/latest/userguide/import-certificate.html) và [Create an HTTPS listener](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html).
 
 ---
 
