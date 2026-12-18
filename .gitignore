@@ -3,6 +3,7 @@
 *.pem
 *.ppk
 *.p12
+*.crt
 *.pfx
 .env
 .env.*
