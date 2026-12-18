@@ -176,12 +176,41 @@ Hai ảnh 11c và 11d ghi nhận cảnh báo số 70 khi yêu cầu TLS 1.1 và 
 
 ## 6. Kế hoạch Tuần 3
 
-| Công việc | Tiêu chí hoàn thành |
-|---|---|
-| Kiểm thử toàn bộ luồng trong cùng một Lab | Từ EC2, truy cập `http://app.lab.internal/`, kiểm tra kết quả DNS, mã 301, đích `https://app.lab.internal:443/` và phản hồi cuối cùng có mã 200. |
-| Kiểm tra bảo mật | Đối chiếu Security Group, kiểm tra chứng chỉ bằng `--cacert` và xác nhận khóa riêng không được Git theo dõi. |
-| Thiết lập CloudWatch | Tạo dashboard cho `RequestCount`, `TargetResponseTime`, `HealthyHostCount`. Tạo cảnh báo khi không còn target khỏe và ghi nhận trạng thái khi thử nghiệm. |
-| Kiểm tra khả năng tái lập | Chạy lại các bước ở Mục 3, ghi nhận Outputs và kiểm tra quy trình xóa stack compute trước stack network, sau đó dọn chứng chỉ thử nghiệm khi không còn sử dụng. |
+**Mục tiêu theo đề bài** là tích hợp toàn bộ luồng, áp dụng các biện pháp bảo mật, giám sát bằng CloudWatch và tự động hóa việc dựng lại hệ thống bằng IaC.
+
+**Phân công dự kiến** — A là Trần Phước Đại, B là Nguyễn Minh Trí. Mỗi thành viên **chạy trọn các bước trong tài khoản Learner Lab của mình**. Cột “Người làm” ghi người chịu trách nhiệm chính về commit và nội dung báo cáo của từng mục. Thời gian dự kiến bao gồm kiểm thử, chụp minh chứng và viết báo cáo để mỗi thành viên đạt tối thiểu 8 giờ/tuần.
+
+| # | Công việc | Người làm | Giờ | Hoàn thành khi |
+|---|---|---|---:|---|
+| 1 | **Tích hợp end-to-end.** Từ EC2 qua Session Manager, chạy `nslookup app.lab.internal` và `curl -sSIL --cacert app.crt http://app.lab.internal/`. Tạo tải bằng vòng lặp `curl`. | A | 3 | DNS trả về địa chỉ IP. Phản hồi đầu có mã `301` và `Location: https://app.lab.internal:443/`. Phản hồi cuối có mã `200`. |
+| 2 | **Bảo mật.** Kiểm tra SG của ALB nhận cổng 80/443 và SG của web chỉ nhận cổng 80 từ SG của ALB. Kiểm tra chứng chỉ bằng `--cacert`, rà soát khóa riêng trong Git và thử truy cập trực tiếp IP công cộng của EC2 từ bên ngoài ALB. | B | 2 | curl xác thực thành công, OpenSSL trả `Verify return code: 0 (ok)` khi dùng `-CAfile app.crt`. Lệnh `git ls-files -- '*.key' '*.pem'` không trả kết quả. Lệnh `curl -m 5 http://<IP-EC2>/` hết thời gian chờ. Báo cáo có bảng các điểm yếu còn lại. |
+| 3 | **Dashboard CloudWatch.** Khai báo `RequestCount`, `TargetResponseTime` và `HealthyHostCount` trong `infra/monitoring.yaml`. Dùng dimension `LoadBalancer` cho ALB và kết hợp `LoadBalancer` với `TargetGroup` cho sức khỏe target. | A | 2 | Dashboard hiển thị số liệu sau khi tạo tải và chờ khoảng 2–3 phút. |
+| 4 | **Cảnh báo CloudWatch.** Trong cùng template, đặt cảnh báo khi `HealthyHostCount` có giá trị `Minimum < 1` với chu kỳ 60 giây. Chạy `sudo systemctl stop httpd`, chờ cảnh báo rồi chạy `sudo systemctl start httpd`. | B | 1,5 | Có ảnh trạng thái **ALARM**, trạng thái **OK** sau khi khôi phục và lịch sử chuyển trạng thái. |
+| 5 | **Tự động hóa.** Viết `scripts/deploy-all.sh` theo thứ tự mạng → compute → chứng chỉ → HTTPS → redirect → monitoring. Viết `scripts/cleanup.sh` và hướng dẫn triển khai, dọn dẹp trong `README.md`. | B | 2 | Chạy `deploy-all.sh` trên môi trường trống, nhận đủ Outputs mà không cần thao tác thủ công trên AWS Console. |
+| 6 | **Kiểm tra khả năng tái lập.** Dọn tài nguyên theo thứ tự bên dưới, chạy lại `deploy-all.sh` từ đầu, ghi nhận Outputs và thời gian triển khai. | Cả hai | 1,5 mỗi người | Các stack và chứng chỉ thử nghiệm được xóa thành công. Hệ thống dựng lại được trong cả hai tài khoản. |
+| 7 | **Minh chứng và báo cáo.** Chụp ảnh, commit mã nguồn, viết worklog Tuần 3 và hoàn thiện các mục Bảo mật, Kiểm thử và Giám sát. | Cả hai | 2 mỗi người | Có đủ ảnh trong `evidence/week3/`, commit của cả hai thành viên và worklog Tuần 3. |
+
+**Tổng thời gian dự kiến** của Đại là **8,5 giờ**, của Trí là **9 giờ**.
+
+### 6.1. Sản phẩm cuối tuần theo checkpoint
+
+- Kết quả kiểm thử toàn bộ luồng từ DNS đến phản hồi HTTPS (mục 1).
+- Cấu hình Security Group theo nguyên tắc tối thiểu quyền, TLS tại ALB và kết quả kiểm tra bảo mật (mục 2).
+- Dashboard, alarm CloudWatch và ảnh thử nghiệm cảnh báo (mục 3, 4).
+- Bộ mã triển khai và hướng dẫn dựng lại hệ thống gồm `infra/monitoring.yaml`, `scripts/deploy-all.sh`, `scripts/cleanup.sh` và `README.md` (mục 5, 6).
+- Worklog Tuần 3 của từng thành viên (mục 7).
+
+### 6.2. Nội dung bảo mật trong báo cáo
+
+TLS kết thúc tại ALB, mã hóa lưu lượng từ máy khách đến ALB. EC2 sử dụng `LabInstanceProfile` có sẵn, không tạo thêm IAM role. Nhóm sẽ đối chiếu quyền truy cập của từng Security Group và lập bảng đánh giá ba điểm cần lưu ý gồm SG của ALB mở cổng 80/443 cho `0.0.0.0/0`, hệ thống chỉ có một EC2 và EC2 có IP công cộng.
+
+Ứng dụng không dùng mật khẩu hoặc API key nên nhóm chưa cần triển khai Secrets Manager cho các thông tin này. Khi nhập chứng chỉ vào ACM, nhóm giữ bản khóa riêng `app.key` trên CloudShell và không đưa khóa lên Git. Trước khi kiểm thử trên EC2, mỗi thành viên chỉ sao chép chứng chỉ công khai `app.crt` tương ứng với ALB trong tài khoản của mình.
+
+### 6.3. Rủi ro và lưu ý
+
+- Tạo tải trước khi chụp dashboard và dự trù 2–3 phút để CloudWatch cập nhật số liệu.
+- Dọn tài nguyên sau mỗi buổi thực hành để hạn chế chi phí ALB và EC2. Xóa stack `monitoring` trước, sau đó xóa stack `compute`, chứng chỉ ACM thử nghiệm và cuối cùng là stack `network`. Chờ từng stack xóa xong trước khi tiếp tục.
+- Không commit `*.key` hoặc `*.pem`. Giữ nguyên ảnh chụp, không cắt hoặc chỉnh sửa, hiển thị rõ Account ID, Region và ngày giờ.
 
 ## 7. Phân công và thời gian thực hiện
 
@@ -204,12 +233,12 @@ Tại thời điểm cập nhật báo cáo, cả hai thành viên **chưa dọn
 
 ## 8. Commit và khả năng đối chiếu công việc
 
-| Commit ngày 18/12/2026 | Tác giả trên Git | Nội dung thay đổi |
+| Commit ngày 18/12/2026 | Tác giả trên Git | Phần việc đối chiếu |
 |---|---|---|
-| [`84c60f3`](https://github.com/daitran1309/alb-tls-acm/commit/84c60f3c82eaf8f069dcd6c988ed03dc94d9594c) | Tri Nguyen | Thêm `infra/compute.yaml` và `scripts/make-cert.sh`. |
-| [`250e5ea`](https://github.com/daitran1309/alb-tls-acm/commit/250e5ea0d3ad3ec955a78e53fe47483dd59c1039) | Tran Phuoc Dai | Xóa `infra/compute.yaml`. |
+| [`84c60f3`](https://github.com/daitran1309/alb-tls-acm/commit/84c60f3c82eaf8f069dcd6c988ed03dc94d9594c) | Tri Nguyen | Nguyễn Minh Trí phụ trách `scripts/make-cert.sh` để tạo chứng chỉ tự ký và nhập vào ACM. |
 | [`f9fc889`](https://github.com/daitran1309/alb-tls-acm/commit/f9fc88997db2c8648960bd67e178a0c889e8c260) | Tri Nguyen | Thêm 19 ảnh minh chứng Tuần 2. |
-| [`33389ac`](https://github.com/daitran1309/alb-tls-acm/commit/33389aca440b342b89d7a64837458a33c4ad27a1) | daitran1309 | Khôi phục template compute với nội dung như bản đầu, thay 7 ảnh và cập nhật `.gitignore`. |
+| [`33389ac`](https://github.com/daitran1309/alb-tls-acm/commit/33389aca440b342b89d7a64837458a33c4ad27a1) | daitran1309 | Trần Phước Đại phụ trách và commit `infra/compute.yaml`, cập nhật 7 ảnh minh chứng và `.gitignore`. |
+| [`27857e9`](https://github.com/daitran1309/alb-tls-acm/commit/27857e9f0f2076ef192df468cbac75101505d48e) | daitran1309 | Thêm báo cáo Tuần 2 và cập nhật ảnh 08b minh chứng quy tắc chuyển hướng HTTP 301. |
 
 ## 9. Khai báo sử dụng AI
 
