@@ -244,12 +244,6 @@ Các số trên là chi tiêu tích lũy mà Learner Lab hiển thị tại th�
 - Báo cáo cuối, video demo, khai báo AI (mục 6, 8, 9).
 - Worklog tuần 4.
 
-**Gợi ý thứ tự làm**
-
-1. **Thực hiện trong một buổi lab duy nhất** (mục 1, 2, 3, 4, 6). Dựng lại hệ thống, kiểm thử, chụp chi phí và quay demo trong cùng một buổi để tránh dựng lại nhiều lần và có thể xóa private zone trong vòng 12 giờ kể từ khi tạo.
-2. **Dọn dẹp ngay sau buổi lab** (mục 7), không để tài nguyên chạy qua đêm.
-3. **Hoàn thiện các phần còn lại** (mục 5, 8, 9, 10). Vẽ sơ đồ, viết báo cáo, đóng gói hồ sơ và ôn vấn đáp sau khi đã dọn tài nguyên. Các bước này không cần hệ thống AWS đang chạy.
-
 ## 7. Phân công và phân bổ thời gian
 
 Đại phụ trách **16 ảnh** về tích hợp, Dashboard, dựng lại hệ thống và dọn dẹp. Trí phụ trách **20 ảnh** về bảo mật, Alarm và kiểm tra hạ tầng. Mục 8 liệt kê các commit tương ứng của hai thành viên.
@@ -269,13 +263,13 @@ Các số trên là chi tiêu tích lũy mà Learner Lab hiển thị tại th�
 
 ## 8. Commit và khả năng đối chiếu công việc
 
-| Commit ngày 25/12/2026 | Tác giả trên Git | Nội dung |
+| Commit ngày 25/12/2026 | Username GitHub | Nội dung |
 |---|---|---|
-| [`734da45`](https://github.com/daitran1309/alb-tls-acm/commit/734da451409ff98fd26537e2ebfe7a5b4d8be12c) | Tri Nguyen | Bổ sung `monitoring-alarm.yaml`, `deploy-all.sh`, `cleanup.sh` và 20 ảnh minh chứng. |
-| [`b9105db`](https://github.com/daitran1309/alb-tls-acm/commit/b9105dbbddf9cbc044fe0f0b516e98648eb39a57) | nguyenminhtri15022006-art | Cập nhật hướng dẫn triển khai và báo cáo về bảo mật, Alarm và script. |
-| [`13e7b04`](https://github.com/daitran1309/alb-tls-acm/commit/13e7b042a810e36be0a664a90165147a4082d8d6) | daitran1309 | Kiểm tra hạ tầng ban đầu và luồng DNS → HTTP → HTTPS. |
-| [`2ed848b`](https://github.com/daitran1309/alb-tls-acm/commit/2ed848b2e93548c55676043d342676c264295dc3) | daitran1309 | Bổ sung `monitoring-dashboard.yaml` và 3 ảnh triển khai, tạo tải, giám sát. |
-| [`172f43d`](https://github.com/daitran1309/alb-tls-acm/commit/172f43d7fe463f54376e9378d846583cb331bcdb) | daitran1309 | Bổ sung 11 ảnh về ngân sách, dựng lại hệ thống và hai lần dọn dẹp. |
+| [`734da45`](https://github.com/daitran1309/alb-tls-acm/commit/734da451409ff98fd26537e2ebfe7a5b4d8be12c) | `nguyenminhtri15022006-art` | Bổ sung `monitoring-alarm.yaml`, `deploy-all.sh`, `cleanup.sh` và 20 ảnh minh chứng. |
+| [`b9105db`](https://github.com/daitran1309/alb-tls-acm/commit/b9105dbbddf9cbc044fe0f0b516e98648eb39a57) | `nguyenminhtri15022006-art` | Cập nhật hướng dẫn triển khai và báo cáo về bảo mật, Alarm và script. |
+| [`13e7b04`](https://github.com/daitran1309/alb-tls-acm/commit/13e7b042a810e36be0a664a90165147a4082d8d6) | `daitran1309` | Kiểm tra hạ tầng ban đầu và luồng DNS → HTTP → HTTPS. |
+| [`2ed848b`](https://github.com/daitran1309/alb-tls-acm/commit/2ed848b2e93548c55676043d342676c264295dc3) | `daitran1309` | Bổ sung `monitoring-dashboard.yaml` và 3 ảnh triển khai, tạo tải, giám sát. |
+| [`172f43d`](https://github.com/daitran1309/alb-tls-acm/commit/172f43d7fe463f54376e9378d846583cb331bcdb) | `daitran1309` | Bổ sung 11 ảnh về ngân sách, dựng lại hệ thống và hai lần dọn dẹp. |
 
 Trí đã commit báo cáo cá nhân trước khi Đại bổ sung template Dashboard. Nhóm ghi nhận kết quả ở Mục 5.4 sau khi có đủ bốn template và ba script. Có thể đối chiếu các lần cập nhật báo cáo nhóm trong [lịch sử báo cáo Tuần 3](https://github.com/daitran1309/alb-tls-acm/commits/main/docs/tuan03/week3-report.md).
 
