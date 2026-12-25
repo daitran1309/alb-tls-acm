@@ -1,0 +1,33 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Week 3 - CloudWatch dashboard for the ALB (RequestCount, TargetResponseTime, HealthyHostCount)
+
+Parameters:
+  LoadBalancerFullName:
+    Type: String
+    Description: Dang app/alb-tls-alb/xxxx (phan sau "loadbalancer/" trong ARN cua ALB)
+  TargetGroupFullName:
+    Type: String
+    Description: Dang targetgroup/ten/xxxx (phan sau "arn:...:" trong ARN cua target group)
+
+Resources:
+  Dashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: alb-tls-dashboard
+      DashboardBody: !Sub |
+        {
+          "widgets": [
+            {"type": "metric", "x": 0, "y": 0, "width": 12, "height": 6,
+             "properties": {"title": "RequestCount (Sum, 1 phut)", "region": "${AWS::Region}", "view": "timeSeries", "stat": "Sum", "period": 60,
+               "metrics": [["AWS/ApplicationELB", "RequestCount", "LoadBalancer", "${LoadBalancerFullName}"]]}},
+            {"type": "metric", "x": 12, "y": 0, "width": 12, "height": 6,
+             "properties": {"title": "TargetResponseTime (Average, giay)", "region": "${AWS::Region}", "view": "timeSeries", "stat": "Average", "period": 60,
+               "metrics": [["AWS/ApplicationELB", "TargetResponseTime", "LoadBalancer", "${LoadBalancerFullName}"]]}},
+            {"type": "metric", "x": 0, "y": 6, "width": 12, "height": 6,
+             "properties": {"title": "HealthyHostCount (Minimum)", "region": "${AWS::Region}", "view": "timeSeries", "stat": "Minimum", "period": 60,
+               "metrics": [["AWS/ApplicationELB", "HealthyHostCount", "TargetGroup", "${TargetGroupFullName}", "LoadBalancer", "${LoadBalancerFullName}"]]}}
+          ]
+        }
+
+Outputs:
+  DashboardName: {Value: !Ref Dashboard}
