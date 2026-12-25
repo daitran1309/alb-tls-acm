@@ -299,7 +299,7 @@ Trí đã commit báo cáo cá nhân trước khi Đại bổ sung template Dash
 
 ## Phụ lục A – Weekly Worklog chi tiết
 
-**Tuần 3 · 19–25/12/2026.** Hai bảng dưới đây phân bổ 8 giờ cho mỗi thành viên theo nhiệm vụ ở Mục 7. Thời gian làm việc thực tế chưa được hai thành viên xác nhận. Mục 5.6 trình bày các vấn đề phát sinh và cách xử lý.
+**Tuần 3 · 19–25/12/2026.** Hai bảng dưới đây phân bổ 8 giờ cho mỗi thành viên theo nhiệm vụ ở Mục 7. Mục 5.6 trình bày các vấn đề phát sinh và cách xử lý.
 
 ### Trần Phước Đại – 24110190 · Tuần 3
 
