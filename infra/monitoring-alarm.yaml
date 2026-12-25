@@ -1,0 +1,33 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Week 3 - CloudWatch alarm when the ALB has no healthy target
+
+Parameters:
+  ProjectName: {Type: String, Default: alb-tls}
+  Owner: {Type: String}
+  LoadBalancerFullName: {Type: String}
+  TargetGroupFullName: {Type: String}
+
+Resources:
+  NoHealthyHostsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: alb-tls-no-healthy-hosts
+      AlarmDescription: Khong con target khoe nao sau ALB (HealthyHostCount < 1)
+      Namespace: AWS/ApplicationELB
+      MetricName: HealthyHostCount
+      Dimensions:
+        - {Name: TargetGroup, Value: !Ref TargetGroupFullName}
+        - {Name: LoadBalancer, Value: !Ref LoadBalancerFullName}
+      Statistic: Minimum
+      Period: 60
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      Threshold: 1
+      ComparisonOperator: LessThanThreshold
+      TreatMissingData: missing
+      Tags:
+        - {Key: Project, Value: !Ref ProjectName}
+        - {Key: Owner, Value: !Ref Owner}
+
+Outputs:
+  AlarmName: {Value: !Ref NoHealthyHostsAlarm}
