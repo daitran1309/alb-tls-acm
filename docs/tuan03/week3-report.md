@@ -218,23 +218,43 @@ Các số trên là chi tiêu tích lũy mà Learner Lab hiển thị tại th�
 
 ## 6. Kế hoạch Tuần 4
 
-**Mục tiêu** là tổng hợp kết quả đo, đối chiếu chi phí, hoàn thiện báo cáo cuối kỳ và chuẩn bị video demo có cả hai thành viên. Bảng dưới đây là phân công đề xuất. Mỗi thành viên dự kiến dành 8 giờ, bao gồm 3 giờ làm chung.
+**Mục tiêu theo đề bài** là kiểm thử tổng thể, tối ưu và báo cáo chi phí, dọn dẹp tài nguyên, hoàn thiện báo cáo, sơ đồ kiến trúc, video demo và hồ sơ nộp.
 
-| Công việc | Người phụ trách | Giờ dự kiến | Tiêu chí hoàn thành |
-|---|---|---:|---|
-| Tổng hợp kết quả trước và sau khi dựng lại, kiểm tra giới hạn của bài thử tải | Đại | 2 | Bảng kiểm thử nêu dữ liệu đầu vào, kết quả mong đợi, kết quả thực tế và ảnh tương ứng. |
-| Rà soát TLS và so sánh chứng chỉ tự ký import với chứng chỉ công khai do ACM cấp | Trí | 2 | Giải thích được cách xác thực tên miền, chuỗi tin cậy và trách nhiệm gia hạn. |
-| Tổng hợp chi phí và bằng chứng dọn dẹp | Đại | 2 | Có ảnh Cost Explorer theo dịch vụ và tag nếu Lab cấp quyền, kèm nhận xét và phạm vi số liệu. |
-| Rà soát script, README và quy trình khôi phục khi triển khai lỗi | Trí | 2 | Hướng dẫn khớp bốn stack, kiểm tra ARN trước khi xóa, giải thích cách xử lý lỗi và kiểm tra sau khi chạy. |
-| Hoàn thiện sơ đồ kiến trúc và phần phân tích Dashboard | Đại | 1 | Sơ đồ phản ánh hai listener, ranh giới TLS và CloudWatch. |
-| Tổng hợp các điểm yếu và kết quả kiểm thử Alarm | Trí | 1 | Phân biệt thời gian gián đoạn dịch vụ và thời gian Alarm ở trạng thái cảnh báo. |
-| Dựng môi trường demo, quay video, dọn tài nguyên và rà soát hồ sơ nộp | Cả hai | 3 mỗi người | Video tối đa 10 phút, cả hai cùng trình bày. Nộp báo cáo, mã nguồn, sơ đồ, minh chứng, worklog và khai báo AI. |
+**Phân công dự kiến** dùng ký hiệu A cho Trần Phước Đại và B cho Nguyễn Minh Trí. Mỗi thành viên **chạy trọn các bước trên AWS trong tài khoản của mình**. Cột “Người làm” chỉ người chịu trách nhiệm chính về commit và nội dung báo cáo của mục đó. Với các mục 1, 6, 7, 8, 9 và 10, số giờ trong bảng tính cho mỗi người.
 
-## 7. Phân công và thời gian thực hiện
+| # | Công việc | Người làm | Giờ | Hoàn thành khi |
+|---|---|---|---:|---|
+| 1 | **Dựng lại hệ thống** bằng `deploy-all.sh` để phục vụ kiểm thử, chụp chi phí và quay demo. | Cả hai | 1 | Script in ra ALB DNS, target ở trạng thái `healthy` và `curl` nhận `301` rồi `200`. |
+| 2 | **Kiểm thử tải và độ trễ** bằng `ab` hoặc vòng lặp `curl -w` qua HTTPS từ EC2. Đối chiếu với `TargetResponseTime` và `RequestCount` trên CloudWatch. Thử dừng `httpd` để kiểm tra ALB có trả `503` khi không còn target khỏe hay không, ghi lại mã HTTP thực tế rồi khởi động lại dịch vụ. | A | 2 | Có bảng kết quả đo gồm số yêu cầu, thời gian phản hồi trung bình, tỉ lệ lỗi và nhận xét. Ảnh CloudWatch thể hiện đúng khoảng thời gian đo. |
+| 3 | **Kiểm thử TLS chuyên sâu** bằng `openssl s_client` theo từng phiên bản TLS 1.0, 1.1, 1.2 và 1.3. Liệt kê cipher bằng `nmap --script ssl-enum-ciphers` trên ALB của nhóm, đọc thông tin chứng chỉ (subject, SAN, thời hạn hiệu lực) và kiểm tra bằng `--cacert`. | B | 2 | Có bảng phiên bản TLS và cipher được chấp nhận hoặc từ chối, kèm giải thích dựa trên policy `ELBSecurityPolicy-TLS13-1-2-2021-06`. |
+| 4 | **Chi phí** gồm ảnh Cost Explorer theo dịch vụ và theo tag `Project`, ảnh số dư credit trước và sau, bảng ước tính chi phí ALB, EC2, Route 53, ACM và các biện pháp tối ưu đã áp dụng. | B | 1.5 | Có ảnh Cost Explorer và bảng chi phí kèm phân tích ngắn, nêu rõ thời điểm chụp và độ trễ cập nhật dữ liệu. |
+| 5 | **Vẽ sơ đồ kiến trúc cuối** bằng draw.io với biểu tượng AWS cho VPC, 2 AZ, ALB, EC2, ACM, Route 53 private zone, CloudWatch và Internet Gateway. | A | 1.5 | Có file `.png` và `.drawio` trong `docs/`. Từng thành phần trên sơ đồ khớp với cấu hình đã triển khai trên AWS Console. |
+| 6 | **Quay video demo** tối đa 10 phút. Cả hai cùng xuất hiện và trình bày kiến trúc, chuỗi `301` rồi `200`, cảnh báo trình duyệt, kiểm tra TLS, Dashboard, thử Alarm và chi phí. | Cả hai | 2 | Video ghi lại hệ thống chạy thật, dài không quá 10 phút và mỗi người trình bày một phần. |
+| 7 | **Dọn dẹp cuối** bằng `cleanup.sh` theo thứ tự Alarm → Dashboard → compute → ACM → network. Chụp kết quả rồi chọn **End Lab**. | Cả hai | 1 | Kết quả kiểm tra cuối script không còn stack `alb-tls`, ALB, EC2 hay chứng chỉ của dự án. Ảnh có Account ID, region và giờ. |
+| 8 | **Viết báo cáo cuối** bằng lời của nhóm, định dạng PDF hoặc DOCX, dài 15 đến 30 trang theo 9 mục của đề bài. A viết mục 1, 2, 3, 6. B viết mục 4, 5, 7 và bảng so sánh chứng chỉ public với chứng chỉ import. | Cả hai | 3 | Báo cáo đủ 9 mục, số liệu khớp ảnh minh chứng và có liên kết đến các commit. |
+| 9 | **Hoàn thiện hồ sơ nộp** gồm Phụ lục A (worklog 4 tuần), Phụ lục B (khai báo AI), bảng đóng góp và chữ ký, README đầy đủ. Rà soát danh sách kiểm tra cuối đề bài và đặt tên thư mục `P647_24110190_24110359`. | Cả hai | 1 | Gói nộp đủ 8 hạng mục. Kho Git sạch, không có khóa riêng hay thông tin xác thực. |
+| 10 | **Ôn vấn đáp** bằng cách đọc toàn bộ mã nguồn, script, báo cáo và ảnh, kể cả phần của thành viên còn lại. Mỗi người tự trả lời được “làm gì, làm thế nào, vì sao”. | Cả hai | 1.5 | Giải thích được từng cấu hình trong `network.yaml`, `compute.yaml`, `monitoring-*.yaml`, `deploy-all.sh` và `cleanup.sh` mà không cần tra cứu. |
+
+**Tổng thời gian dự kiến khoảng 13 giờ mỗi người**, đã gồm viết báo cáo và ôn vấn đáp. Yêu cầu tối thiểu là 8 giờ/tuần. Worklog phải ghi **giờ thực tế**, không điền số giờ ước lượng.
+
+**Sản phẩm cuối tuần theo checkpoint của đề bài**
+
+- Kết quả kiểm thử và phân tích (mục 2, 3).
+- Báo cáo chi phí và bằng chứng dọn dẹp (mục 4, 7).
+- Báo cáo cuối, video demo, khai báo AI (mục 6, 8, 9).
+- Worklog tuần 4.
+
+**Gợi ý thứ tự làm**
+
+1. **Thực hiện trong một buổi lab duy nhất** (mục 1, 2, 3, 4, 6). Dựng lại hệ thống, kiểm thử, chụp chi phí và quay demo trong cùng một buổi để tránh dựng lại nhiều lần và có thể xóa private zone trong vòng 12 giờ kể từ khi tạo.
+2. **Dọn dẹp ngay sau buổi lab** (mục 7), không để tài nguyên chạy qua đêm.
+3. **Hoàn thiện các phần còn lại** (mục 5, 8, 9, 10). Vẽ sơ đồ, viết báo cáo, đóng gói hồ sơ và ôn vấn đáp sau khi đã dọn tài nguyên. Các bước này không cần hệ thống AWS đang chạy.
+
+## 7. Phân công và phân bổ thời gian
 
 Đại phụ trách **16 ảnh** về tích hợp, Dashboard, dựng lại hệ thống và dọn dẹp. Trí phụ trách **20 ảnh** về bảo mật, Alarm và kiểm tra hạ tầng. Mục 8 liệt kê các commit tương ứng của hai thành viên.
 
-| Phần | Công việc | Phụ trách | Đại (giờ ước tính) | Trí (giờ ước tính) |
+| Phần | Công việc | Phụ trách | Đại (giờ) | Trí (giờ) |
 |---|---|---|---:|---:|
 | 0 | Chuẩn bị Learner Lab, kiểm tra ngân sách và hạ tầng ban đầu | Cả hai | 0.5 | 0.5 |
 | 1 | Kiểm thử DNS, chuyển hướng HTTP và xác thực HTTPS từ EC2 | Đại | 1.0 | — |
@@ -245,7 +265,7 @@ Các số trên là chi tiêu tích lũy mà Learner Lab hiển thị tại th�
 | 6 | Dọn lần đầu, dựng lại hệ thống và kiểm thử chứng chỉ mới, DNS, Dashboard, Alarm | Đại | 1.5 | — |
 | 7 | Theo dõi ngân sách và dọn tài nguyên trong từng tài khoản | Cả hai | 0.5 | 0.5 |
 | 8 | Tổng hợp minh chứng, commit, lập worklog và viết báo cáo | Cả hai | 2.0 | 1.5 |
-| | **Tổng ước tính** | | **8.0** | **8.0** |
+| | **Tổng giờ phân bổ** | | **8.0** | **8.0** |
 
 ## 8. Commit và khả năng đối chiếu công việc
 
@@ -265,7 +285,7 @@ Trí đã commit báo cáo cá nhân trước khi Đại bổ sung template Dash
 |---|---|---|---|
 | Lập kế hoạch | Claude | Chia công việc theo mục tiêu tuần, đề xuất trình tự thực hành và danh sách minh chứng cần thu thập. | Nhóm đối chiếu với rubric, phân công Đại phụ trách tích hợp và Dashboard, Trí phụ trách bảo mật, Alarm và script. |
 | Hướng dẫn thực hành | ChatGPT | Hướng dẫn chạy lệnh trên CloudShell và EC2, tạo tải, đọc biểu đồ, thử cảnh báo, xử lý lỗi đọc chứng chỉ và kiểm tra tài nguyên sau khi xóa. | Hai thành viên trực tiếp thao tác trên AWS. Nhóm kiểm tra đầu ra của curl, OpenSSL, trạng thái target và lịch sử CloudWatch. Đại đối chiếu dấu vân tay chứng chỉ từ hai nguồn. |
-| Tổng hợp minh chứng, Git và báo cáo | ChatGPT | Hỗ trợ qua Codex để rà soát tên ảnh, chia và đẩy commit, soạn báo cáo theo mẫu Tuần 2 và phân bổ giờ theo nhiệm vụ. | Đại chọn ảnh theo phân công. Kết quả kiểm thử được đối chiếu với ảnh, cấu hình và lịch sử commit trên `main`. Số giờ ước tính ở Mục 7 và Phụ lục A đã được kiểm tra để bảo đảm hai bảng khớp nhau. |
+| Tổng hợp minh chứng, Git và báo cáo | ChatGPT | Hỗ trợ qua Codex để rà soát tên ảnh, chia và đẩy commit, soạn báo cáo theo mẫu Tuần 2 và đề xuất phân bổ giờ theo nhiệm vụ. | Đại chọn ảnh theo phân công. Kết quả kiểm thử được đối chiếu với ảnh, cấu hình và lịch sử commit trên `main`. Số giờ phân bổ cho từng nhiệm vụ ở Mục 7 khớp với Phụ lục A. |
 
 ## 10. Tài liệu tham khảo
 
@@ -279,11 +299,11 @@ Trí đã commit báo cáo cá nhân trước khi Đại bổ sung template Dash
 
 ## Phụ lục A – Weekly Worklog chi tiết
 
-**Tuần 3 · 19–25/12/2026.** Thời lượng được phân bổ theo từng nhiệm vụ trên cơ sở 8 giờ mỗi người. Hai thành viên cần đối chiếu với giờ làm thực tế trước khi nộp. Các vấn đề phát sinh và cách xử lý được trình bày ở Mục 5.6.
+**Tuần 3 · 19–25/12/2026.** Hai bảng dưới đây phân bổ 8 giờ cho mỗi thành viên theo nhiệm vụ ở Mục 7. Thời gian làm việc thực tế chưa được hai thành viên xác nhận. Mục 5.6 trình bày các vấn đề phát sinh và cách xử lý.
 
 ### Trần Phước Đại – 24110190 · Tuần 3
 
-| Ngày | Công việc | Giờ ước tính | Dịch vụ / công cụ | Minh chứng |
+| Ngày | Công việc | Giờ phân bổ | Dịch vụ / công cụ | Minh chứng |
 |---|---|---:|---|---|
 | 25/12 | Chuẩn bị Learner Lab, kiểm tra ngân sách và hạ tầng ban đầu | 0.5 | Learner Lab, ALB | [Ngân sách](./00-dai-budget-before.png) · [Target](./01b-target-healthy.png) |
 | 25/12 | Kiểm thử DNS, chuyển hướng HTTP và xác thực HTTPS từ EC2 | 1.0 | Route 53, ALB, OpenSSL | [End-to-end](./01-e2e-dns-301-200.png) |
@@ -292,11 +312,11 @@ Trí đã commit báo cáo cá nhân trước khi Đại bổ sung template Dash
 | 25/12 | Dọn lần đầu, dựng lại hệ thống và kiểm thử chứng chỉ mới, DNS, Dashboard, Alarm | 1.5 | CloudFormation, ACM, CloudWatch | [Dọn lần đầu](./12-cleanup-1.png) · [Dựng lại](./13-rebuild-outputs.png) · [HTTPS](./13c-rebuild-e2e.png) · [Giám sát](./13d-rebuild-monitoring.png) |
 | 25/12 | Theo dõi ngân sách và dọn tài nguyên trong từng tài khoản | 0.5 | CloudShell, Learner Lab | [Dọn lần cuối](./14-cleanup-final.png) · [Xác minh](./14b-final-verification.png) · [Ngân sách](./15-budget-after.png) |
 | 25/12 | Tổng hợp 16 ảnh, commit phần của Đại và ghép báo cáo nhóm | 2.0 | GitHub, Markdown | `13e7b04` · `2ed848b` · `172f43d` |
-| **Tổng ước tính** | | **8.0** | | |
+| **Tổng giờ phân bổ** | | **8.0** | | |
 
 ### Nguyễn Minh Trí – 24110359 · Tuần 3
 
-| Ngày | Công việc | Giờ ước tính | Dịch vụ / công cụ | Minh chứng |
+| Ngày | Công việc | Giờ phân bổ | Dịch vụ / công cụ | Minh chứng |
 |---|---|---:|---|---|
 | 25/12 | Chuẩn bị Learner Lab, kiểm tra ngân sách và hạ tầng ban đầu | 0.5 | CloudFormation, ALB | [Ngân sách](./00-budget-before.png) · [Stack](./01-cfn-stacks-status.png) · [Target](./02-alb-target-health.png) |
 | 25/12 | Kiểm tra TLS, Security Group, truy cập trực tiếp EC2 và khóa riêng trong Git | 1.5 | ACM, OpenSSL, VPC, Git | [TLS](./02b-openssl-verify-ok.png) · [SG](./03-sg-cli.png) · [Timeout](./06-direct-ip-blocked.png) · [Git](./07-git-no-keys.png) |
@@ -304,4 +324,4 @@ Trí đã commit báo cáo cá nhân trước khi Đại bổ sung template Dash
 | 25/12 | Chuẩn bị script triển khai, dọn dẹp và hướng dẫn sử dụng | 2.5 | Bash, AWS CLI, GitHub | [Deploy](../../scripts/deploy-all.sh) · [Cleanup](../../scripts/cleanup.sh) · [README](../../README.md) |
 | 25/12 | Theo dõi ngân sách và dọn tài nguyên trong từng tài khoản | 0.5 | Learner Lab | [Ngân sách trước khi dọn](./12-budget-after.png) · [Ghi chú](./bao-cao-phan-tri.md) |
 | 25/12 | Tổng hợp 20 ảnh, commit mã nguồn và viết báo cáo bảo mật, Alarm, script | 1.5 | GitHub, Markdown | `734da45` · `b9105db` · [Báo cáo của Trí](./bao-cao-phan-tri.md) |
-| **Tổng ước tính** | | **8.0** | | |
+| **Tổng giờ phân bổ** | | **8.0** | | |
